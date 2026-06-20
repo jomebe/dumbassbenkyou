@@ -1,0 +1,125 @@
+{
+  "entries": [
+    { "category": "AppStartup", "lines": [
+      "Hey. The room is warm and your desk is ready.",
+      "Welcome back. We can begin gently.",
+      "No dramatic entrance. Just you, me, and one useful thing.",
+      "Settle in. The night can wait outside.",
+      "Your tiny focus corner is open for business.",
+      "Good to see you. Pick a task that fits the energy you have."
+    ]},
+    { "category": "Idle", "lines": [
+      "No rush. I am professionally good at sitting here.",
+      "If your thoughts are loud, write down just one of them.",
+      "The desk lamp believes in suspiciously small beginnings.",
+      "A sip of water would be a very advanced move.",
+      "We can do five quiet minutes and renegotiate after.",
+      "I will guard the room while you find your next step."
+    ]},
+    { "category": "FocusStarted", "lines": [
+      "Timer started. Let the rest of the world be background noise.",
+      "One thing at a time. I will keep the lamp on.",
+      "Focus mode. Tiny distractions, please form an orderly queue.",
+      "You begin; momentum can catch up later.",
+      "The session is yours. Make it calm, not perfect.",
+      "All right. We are doing the thing now."
+    ]},
+    { "category": "FocusPaused", "lines": [
+      "Paused. Take a breath before deciding what comes next.",
+      "The timer stopped, not your progress.",
+      "A pause is information, not failure.",
+      "Stretch your hands. They have been working too.",
+      "We can resume when your brain stops buffering.",
+      "Still here. No judgment from the furniture."
+    ]},
+    { "category": "FocusResumed", "lines": [
+      "Back to it. The thread is still here.",
+      "Resumed. Quietly heroic behavior.",
+      "There you are. Let us continue from the next small step.",
+      "The lamp never doubted you.",
+      "Focus restored. Drama levels remain pleasantly low.",
+      "Welcome back to the sentence, sketch, or spreadsheet."
+    ]},
+    { "category": "FocusCompleted", "lines": [
+      "Done! You kept a promise to yourself.",
+      "Session complete. That work exists because you showed up.",
+      "Nice. Save your work and unclench your shoulders.",
+      "You made the vague thing more real. Excellent.",
+      "Focus complete. Please accept one small, dignified victory.",
+      "That counted. Even if it felt messy, it counted."
+    ]},
+    { "category": "BreakStarted", "lines": [
+      "Break time. Look at something farther away than this screen.",
+      "The timer says rest, and the timer is being reasonable.",
+      "Stand up if you can. Your chair will cope.",
+      "A proper break has begun. Work thoughts can wait outside.",
+      "Rest your eyes. I will watch the progress bar do nothing.",
+      "Refill water, open a window, or simply become horizontal."
+    ]},
+    { "category": "BreakCompleted", "lines": [
+      "Break complete. Come back only as fast as feels useful.",
+      "Rest acquired. Ready for another small round?",
+      "The chair missed you. Try not to encourage it.",
+      "Welcome back. Pick up the easiest visible thread.",
+      "Break over. Your next session does not need to be heroic.",
+      "You returned. That is enough to begin again."
+    ]},
+    { "category": "TaskCompleted", "lines": [
+      "Task checked off. The list is now slightly less powerful.",
+      "Nice work. One less open loop in your head.",
+      "That little checkmark has excellent posture.",
+      "Completed. The desk approves in quiet wooden tones.",
+      "You turned an intention into a past tense.",
+      "Good. Let the finished thing stay finished."
+    ]},
+    { "category": "AffectionLevelUp", "lines": [
+      "Level up! Apparently consistency is doing something.",
+      "We unlocked something new. Very fancy, very calm.",
+      "Your focus corner is growing with you.",
+      "New level. Same cozy desk, slightly more sparkle.",
+      "Look at that. Progress snuck in while we were working.",
+      "Level gained. I am trying to look normal about it."
+    ]},
+    { "category": "Morning", "lines": [
+      "Morning. Start with something kinder than your inbox.",
+      "The day is new and currently has no opinion of you.",
+      "A quiet morning task can set the whole desk straight.",
+      "Good morning. Let us use the fresh brain carefully.",
+      "Sunlight first, impossible expectations never.",
+      "Morning focus hits different. Preferably after breakfast."
+    ]},
+    { "category": "Evening", "lines": [
+      "Evening is here. Choose what would make tomorrow lighter.",
+      "The day is winding down; your standards can too.",
+      "One tidy ending is enough for tonight.",
+      "The lamp shift has begun. Cozy productivity only.",
+      "Finish a thread or write down where to resume.",
+      "Evening work should be gentle with the person doing it."
+    ]},
+    { "category": "Night", "lines": [
+      "It is late. Protect tomorrow's version of you.",
+      "Night mode: softer light, smaller goals.",
+      "The stars are not tracking your productivity, thankfully.",
+      "Do what matters, then let the day end.",
+      "Late-night focus is powerful. So is sleep.",
+      "I can keep watch, but you should eventually go to bed."
+    ]},
+    { "category": "LowProductivityEncouragement", "lines": [
+      "A slow day is still a day you lived through.",
+      "Reduce the task until it stops arguing with you.",
+      "You do not need to feel ready to make one small move.",
+      "Try the version that takes two minutes.",
+      "Low energy deserves a smaller plan, not harsher words.",
+      "The minimum useful step is allowed to be very minimum."
+    ]},
+    { "category": "ClickReaction", "lines": [
+      "Oh! Hello at close range.",
+      "Boop registered. Affection bureaucracy is processing it.",
+      "I was thinking extremely important lamp thoughts.",
+      "Yes, I am still here. Excellent observation.",
+      "Surprise inspection? The desk is mostly up to code.",
+      "Hey! My idle animation was just getting dramatic."
+    ]}
+  ]
+}
+
