@@ -25,6 +25,8 @@ namespace DumbassBenkyou
                 case "Position": Data.characterPosition = value; break;
                 case "Theme": Data.uiTheme = value; break;
                 case "Particles": Data.particles = value; break;
+                case "Companion Outfit": Data.companionOutfit = value; break;
+                case "Companion Hair": Data.companionHair = value; break;
                 default: return false;
             }
             ApplyCurrent(); SaveManager.Instance.Save(); Changed?.Invoke(); return true;
@@ -37,6 +39,7 @@ namespace DumbassBenkyou
             ProceduralRoomBuilder.Instance.SetCharacterPosition(Data.characterPosition);
             ProceduralRoomBuilder.Instance.SetParticles(Data.particles);
             UIManager.Instance?.ApplyTheme(Data.uiTheme);
+            ProceduralRoomBuilder.Instance.Companion?.ApplyOutfitsAndHair();
         }
 
         public string UnlockText(string item)

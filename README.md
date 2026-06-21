@@ -13,3 +13,6 @@ Built with Unity `6000.4.6f1`. See [Docs/README.md](Docs/README.md) for usage an
 
 The app is self-contained and does not require a server or internet connection at runtime.
 
+## Download website
+
+Cloudflare Pages source is under `site/`. Exact dashboard settings, local build commands, Windows packaging, and release workflow are documented in [Docs/CLOUDFLARE_PAGES.md](Docs/CLOUDFLARE_PAGES.md).

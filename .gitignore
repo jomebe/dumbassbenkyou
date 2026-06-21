@@ -33,4 +33,4 @@ Recordings/
 *.unitypackage
 crashlytics-build.properties
 sysinfo.txt
-
+site/dist/

@@ -63,7 +63,7 @@ Missing channels use a generated silent placeholder and do not interrupt the app
 
 ## Replace the character
 
-The current character is created by `Assets/Scripts/Character/CompanionCharacterController.cs` and spawned by `ProceduralRoomBuilder.BuildCompanion`.
+The current character is the attributed Shibahu FBX under `Assets/Resources/Models/Shibahu`. `CompanionCharacterController` adds runtime scaling, breathing, blink blendshape support, head reactions, and click interaction. `ProceduralRoomBuilder.BuildCompanion` loads it with the original procedural character retained as a missing-asset fallback.
 
 1. Import a model whose license explicitly permits app/game use and redistribution in your intended build.
 2. Replace the primitive construction in `BuildCompanion` with an instantiated prefab.
@@ -96,4 +96,3 @@ Save data is stored as `dumbassbenkyou.save.json` under `Application.persistentD
 - **Scene assets were deleted or changed:** run **dumbassbenkyou > Regenerate Project Scenes**.
 - **The save cannot be read:** the app attempts `.bak` recovery and otherwise creates a clean save. The original files remain visible through **Open data folder**.
 - **The UI is too large or small:** select one of the three supported resolutions in Settings; the Canvas Scaler is designed around 1280×720.
-

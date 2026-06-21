@@ -33,6 +33,7 @@ namespace DumbassBenkyou
             BuildBookshelf(room);
             BuildPlant(room);
             BuildSofa(room);
+            BuildDeskChair(room);
             BuildDecor(room);
             BuildCompanion(room);
             BuildParticles(room);
@@ -80,9 +81,9 @@ namespace DumbassBenkyou
             var cameraObject = new GameObject("Room Camera");
             cameraObject.transform.SetParent(parent);
             roomCamera = cameraObject.AddComponent<Camera>();
-            roomCamera.transform.position = new Vector3(7.2f, 4.35f, -7.5f);
-            roomCamera.transform.LookAt(new Vector3(0f, 1.45f, 1.1f));
-            roomCamera.fieldOfView = 48f;
+            roomCamera.transform.position = new Vector3(3.55f, 2.55f, -3.25f);
+            roomCamera.transform.LookAt(new Vector3(0.9f, 1.42f, 0.98f));
+            roomCamera.fieldOfView = 32f;
             roomCamera.nearClipPlane = 0.1f;
             roomCamera.farClipPlane = 60f;
             roomCamera.clearFlags = CameraClearFlags.SolidColor;
@@ -151,6 +152,13 @@ namespace DumbassBenkyou
             Box(parent, "Sofa cushion", new Vector3(-2.35f, 0.94f, 0.55f), new Vector3(0.72f, 0.18f, 0.72f), "bookA");
         }
 
+        private void BuildDeskChair(Transform parent)
+        {
+            Box(parent, "Companion chair back", new Vector3(1.35f, 1.38f, 3.03f), new Vector3(1.0f, 1.65f, 0.24f), "sofa");
+            Box(parent, "Companion chair seat", new Vector3(1.35f, 0.55f, 2.70f), new Vector3(0.95f, 0.18f, 0.82f), "sofa");
+            Box(parent, "Companion chair base", new Vector3(1.35f, 0.25f, 2.95f), new Vector3(0.16f, 0.55f, 0.16f), "metal");
+        }
+
         private void BuildDecor(Transform parent)
         {
             Box(parent, "Wall art frame", new Vector3(1.75f, 3.05f, 4.05f), new Vector3(1.05f, 1.25f, 0.10f), "woodLight");
@@ -160,9 +168,11 @@ namespace DumbassBenkyou
 
         private void BuildCompanion(Transform parent)
         {
-            var companion = new GameObject("Companion"); companion.transform.SetParent(parent); companion.transform.position = new Vector3(1.65f, 0f, 2.72f); companion.transform.rotation = Quaternion.identity;
+            var companion = new GameObject("Companion"); companion.transform.SetParent(parent); companion.transform.position = new Vector3(1.35f, 0.10f, 0.84f); companion.transform.rotation = Quaternion.identity;
             Companion = companion.AddComponent<CompanionCharacterController>();
-            Companion.Construct(materials["skin"], materials["sweater"], materials["hair"], materials["dark"]);
+            var shibahu = Resources.Load<GameObject>("Models/Shibahu/Shibahu");
+            if (shibahu != null) Companion.AttachImportedModel(shibahu);
+            else Companion.Construct(materials["skin"], materials["sweater"], materials["hair"], materials["dark"]);
         }
 
         private void BuildParticles(Transform parent)
@@ -180,6 +190,17 @@ namespace DumbassBenkyou
             var emission = system.emission; emission.rateOverTime = title == "Rain" ? 180f : title == "Stars" ? 4f : 10f;
             var shape = system.shape; shape.shapeType = ParticleSystemShapeType.Box; shape.scale = box;
             if (title == "Rain") { main.startSpeed = 5f; main.startRotation = Mathf.PI * 0.5f; go.transform.rotation = Quaternion.Euler(90f, 0f, 0f); }
+            
+            var renderer = go.GetComponent<ParticleSystemRenderer>();
+            if (renderer != null)
+            {
+                var particleShader = Shader.Find("Universal Render Pipeline/Particles/Unlit") ?? Shader.Find("Particles/Standard Unlit") ?? Shader.Find("Particles/Alpha Blended") ?? Shader.Find("Legacy Shaders/Particles/Alpha Blended");
+                if (particleShader != null)
+                {
+                    renderer.material = new Material(particleShader);
+                }
+            }
+            
             system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             return system;
         }
@@ -198,7 +219,7 @@ namespace DumbassBenkyou
         public void SetCharacterPosition(string position)
         {
             if (!Companion) return;
-            Companion.transform.position = position switch { "Window" => new Vector3(-1.25f, 0f, 3.55f), "Chair/Sofa" => new Vector3(-2.5f, 0f, 0.65f), _ => new Vector3(1.65f, 0f, 2.72f) };
+            Companion.transform.position = position switch { "Window" => new Vector3(-1.0f, 0f, 2.85f), "Chair/Sofa" => new Vector3(-2.5f, 0f, 0.65f), _ => new Vector3(1.35f, 0.10f, 0.84f) };
         }
 
         public void SetParticles(string mode)

@@ -28,6 +28,10 @@ namespace DumbassBenkyou
                 var data = JsonUtility.FromJson<SaveData>(json);
                 if (data == null || data.settings == null || data.customization == null || data.tasks == null)
                     throw new InvalidDataException("The save file is incomplete.");
+                if (data.customization.companionOutfit == "Nude" || string.IsNullOrEmpty(data.customization.companionOutfit))
+                {
+                    data.customization.companionOutfit = "Casual";
+                }
                 return data;
             }
             catch (Exception exception)

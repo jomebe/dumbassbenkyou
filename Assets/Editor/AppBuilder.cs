@@ -20,6 +20,46 @@ namespace DumbassBenkyou.Editor
             CreateBootScene();
             CreateMainScene();
             foreach (var sceneName in OverlayScenes) CreateOverlayScene(sceneName);
+
+            // Create dummy materials to force shader compilation in builds (placed in Resources to prevent stripping)
+            Directory.CreateDirectory("Assets/Resources/Materials");
+            var unlitTexShader = Shader.Find("Unlit/Texture");
+            if (unlitTexShader != null && !File.Exists("Assets/Resources/Materials/UnlitTextureDummy.mat"))
+            {
+                var mat = new Material(unlitTexShader);
+                AssetDatabase.CreateAsset(mat, "Assets/Resources/Materials/UnlitTextureDummy.mat");
+            }
+            var unlitTransShader = Shader.Find("Unlit/Transparent");
+            if (unlitTransShader != null && !File.Exists("Assets/Resources/Materials/UnlitTransparentDummy.mat"))
+            {
+                var mat = new Material(unlitTransShader);
+                AssetDatabase.CreateAsset(mat, "Assets/Resources/Materials/UnlitTransparentDummy.mat");
+            }
+            var standardShader = Shader.Find("Standard");
+            if (standardShader != null && !File.Exists("Assets/Resources/Materials/StandardDummy.mat"))
+            {
+                var mat = new Material(standardShader);
+                AssetDatabase.CreateAsset(mat, "Assets/Resources/Materials/StandardDummy.mat");
+            }
+            var urpLitShader = Shader.Find("Universal Render Pipeline/Lit");
+            if (urpLitShader != null && !File.Exists("Assets/Resources/Materials/URPLitDummy.mat"))
+            {
+                var mat = new Material(urpLitShader);
+                AssetDatabase.CreateAsset(mat, "Assets/Resources/Materials/URPLitDummy.mat");
+            }
+            var urpUnlitShader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (urpUnlitShader != null && !File.Exists("Assets/Resources/Materials/URPUnlitDummy.mat"))
+            {
+                var mat = new Material(urpUnlitShader);
+                AssetDatabase.CreateAsset(mat, "Assets/Resources/Materials/URPUnlitDummy.mat");
+            }
+            var urpParticlesUnlitShader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            if (urpParticlesUnlitShader != null && !File.Exists("Assets/Resources/Materials/URPParticlesUnlitDummy.mat"))
+            {
+                var mat = new Material(urpParticlesUnlitShader);
+                AssetDatabase.CreateAsset(mat, "Assets/Resources/Materials/URPParticlesUnlitDummy.mat");
+            }
+
             EditorBuildSettings.scenes = new[]
             {
                 new EditorBuildSettingsScene("Assets/Scenes/Boot.unity", true),

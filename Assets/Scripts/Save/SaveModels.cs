@@ -41,6 +41,8 @@ namespace DumbassBenkyou
         public string characterPosition = "Desk";
         public string uiTheme = "Warm";
         public string particles = "Dust motes";
+        public string companionOutfit = "Casual";
+        public string companionHair = "Hair B";
     }
 
     [Serializable]

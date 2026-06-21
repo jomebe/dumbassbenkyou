@@ -19,7 +19,10 @@ namespace DumbassBenkyou
         private void Awake()
         {
             Instance = this;
-            var asset = Resources.Load<TextAsset>("dialogue");
+            var useKo = Application.systemLanguage == SystemLanguage.Korean;
+            var filename = useKo ? "dialogue_ko" : "dialogue";
+            var asset = Resources.Load<TextAsset>(filename);
+            if (asset == null && useKo) asset = Resources.Load<TextAsset>("dialogue"); // fallback
             database = asset ? JsonUtility.FromJson<DialogueDatabase>(asset.text) : new DialogueDatabase { entries = Array.Empty<DialogueEntry>() };
             nextIdleAt = UnityEngine.Random.Range(45f, 80f);
         }
